@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  
+  body {
+    @apply bg-bg-primary text-text-primary antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  /* 毛玻璃效果 */
+  .glass {
+    @apply bg-card-bg/80 backdrop-blur-md border border-white/10 rounded-xl;
+  }
+  
+  /* 霓虹按钮 - 青色 */
+  .neon-btn-cyan {
+    @apply px-6 py-3 rounded-lg border-2 border-neon-cyan text-neon-cyan 
+           hover:bg-neon-cyan/20 hover:shadow-[0_0_20px_rgba(0,217,255,0.5)]
+           transition-all duration-150 font-medium;
+  }
+  
+  /* 霓虹按钮 - 绿色 */
+  .neon-btn-green {
+    @apply px-6 py-3 rounded-lg border-2 border-neon-green text-neon-green 
+           hover:bg-neon-green/20 hover:shadow-[0_0_20px_rgba(0,255,136,0.5)]
+           transition-all duration-150 font-medium;
+  }
+  
+  /* 霓虹按钮 - 红色（危险操作） */
+  .neon-btn-red {
+    @apply px-6 py-3 rounded-lg border-2 border-neon-red text-neon-red 
+           hover:bg-neon-red/20 hover:shadow-[0_0_20px_rgba(255,71,87,0.5)]
+           transition-all duration-150 font-medium;
+  }
+  
+  /* 发光输入框 */
+  .glow-input {
+    @apply bg-bg-secondary border border-white/20 rounded-lg px-4 py-3 text-white
+           focus:border-neon-cyan focus:shadow-[0_0_15px_rgba(0,217,255,0.3)]
+           focus:outline-none transition-all duration-150;
+  }
+  
+  /* 消息气泡 - 用户 */
+  .message-user {
+    @apply bg-neon-cyan/20 border border-neon-cyan/50 rounded-2xl rounded-tr-sm 
+           px-4 py-2 text-white max-w-[80%];
+  }
+  
+  /* 消息气泡 - AI */
+  .message-ai {
+    @apply bg-card-bg border border-white/10 rounded-2xl rounded-tl-sm 
+           px-4 py-2 text-white max-w-[80%];
+  }
+  
+  /* 回答标签 - 是 */
+  .badge-yes {
+    @apply bg-gradient-to-r from-neon-green to-[#00cc6a] text-black 
+           px-3 py-1 rounded-full text-sm font-bold;
+  }
+  
+  /* 回答标签 - 否 */
+  .badge-no {
+    @apply bg-gradient-to-r from-neon-red to-[#cc3846] text-white 
+           px-3 py-1 rounded-full text-sm font-bold;
+  }
+  
+  /* 回答标签 - 无关 */
+  .badge-irrelevant {
+    @apply bg-gradient-to-r from-neon-yellow to-[#cc8400] text-black 
+           px-3 py-1 rounded-full text-sm font-bold;
+  }
+}
+
+@layer utilities {
+  /* 滚动条样式 */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+}

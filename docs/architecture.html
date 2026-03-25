@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI海龟汤 - 系统架构图</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+        }
+
+        .node {
+            transition: all 0.3s ease;
+        }
+
+        .node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.3);
+        }
+
+        .connection {
+            stroke-dasharray: 5, 5;
+            animation: dash 20s linear infinite;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -100;
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: .5;
+            }
+        }
+
+        .flow-line {
+            stroke: url(#gradient);
+            stroke-width: 3;
+            fill: none;
+            marker-end: url(#arrowhead);
+        }
+
+        .glass {
+            background: rgba(22, 33, 62, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="text-white p-8">
+    <div class="max-w-7xl mx-auto">
+        <!-- 标题 -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold mb-4 bg-gradient-to-r from-cyan-400 via-white to-purple-400 bg-clip-text text-transparent">
+                AI海龟汤游戏架构图
+            </h1>
+            <p class="text-gray-400">系统架构与数据流可视化</p>
+        </div>
+
+        <!-- 主架构图 -->
+        <div class="glass rounded-2xl p-8 mb-8">
+            <h2 class="text-2xl font-semibold mb-8 text-cyan-400 flex items-center gap-2">
+                <i data-lucide="layers" class="w-6 h-6"></i>
+                系统架构
+            </h2>
+            
+            <div class="relative" style="height: 400px;">
+                <svg width="100%" height="100%" viewBox="0 0 1000 400">
+                    <!-- 定义渐变和箭头 -->
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#00d9ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#00ff88;stop-opacity:1" />
+                        </linearGradient>
+                        <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                            <polygon points="0 0, 10 3, 0 6" fill="#00d9ff" />
+                        </marker>
+                    </defs>
+
+                    <!-- 前端节点 -->
+                    <g class="node" transform="translate(100, 150)">
+                        <rect x="0" y="0" width="180" height="100" rx="12" fill="rgba(0, 217, 255, 0.2)" stroke="#00d9ff" stroke-width="2"/>
+                        <text x="90" y="35" text-anchor="middle" fill="#00d9ff" font-size="16" font-weight="bold">前端</text>
+                        <text x="90" y="55" text-anchor="middle" fill="#fff" font-size="12">React + TypeScript</text>
+                        <text x="90" y="75" text-anchor="middle" fill="#aaa" font-size="10">用户界面层</text>
+                    </g>
+
+                    <!-- 后端节点 -->
+                    <g class="node" transform="translate(400, 150)">
+                        <rect x="0" y="0" width="180" height="100" rx="12" fill="rgba(0, 255, 136, 0.2)" stroke="#00ff88" stroke-width="2"/>
+                        <text x="90" y="35" text-anchor="middle" fill="#00ff88" font-size="16" font-weight="bold">后端</text>
+                        <text x="90" y="55" text-anchor="middle" fill="#fff" font-size="12">Node.js + Express</text>
+                        <text x="90" y="75" text-anchor="middle" fill="#aaa" font-size="10">API网关层</text>
+                    </g>
+
+                    <!-- AI服务节点 -->
+                    <g class="node" transform="translate(700, 150)">
+                        <rect x="0" y="0" width="180" height="100" rx="12" fill="rgba(255, 165, 2, 0.2)" stroke="#ffa502" stroke-width="2"/>
+                        <text x="90" y="35" text-anchor="middle" fill="#ffa502" font-size="16" font-weight="bold">AI服务</text>
+                        <text x="90" y="55" text-anchor="middle" fill="#fff" font-size="12">DeepSeek API</text>
+                        <text x="90" y="75" text-anchor="middle" fill="#aaa" font-size="10">deepseek-chat</text>
+                    </g>
+
+                    <!-- 连接线 - 请求 -->
+                    <path class="flow-line connection" d="M 280 190 L 380 190">
+                        <animate attributeName="stroke-dashoffset" from="0" to="100" dur="2s" repeatCount="indefinite"/>
+                    </path>
+                    <text x="330" y="180" fill="#00d9ff" font-size="11" text-anchor="middle">HTTP请求</text>
+
+                    <!-- 连接线 - API调用 -->
+                    <path class="flow-line connection" d="M 580 190 L 680 190">
+                        <animate attributeName="stroke-dashoffset" from="0" to="100" dur="2s" repeatCount="indefinite"/>
+                    </path>
+                    <text x="630" y="180" fill="#00ff88" font-size="11" text-anchor="middle">API调用</text>
+
+                    <!-- 返回线 -->
+                    <path class="flow-line" d="M 700 210 L 600 210" stroke="#ffa502" opacity="0.6"/>
+                    <path class="flow-line" d="M 400 210 L 300 210" stroke="#00ff88" opacity="0.6"/>
+                    
+                    <text x="650" y="235" fill="#ffa502" font-size="11" text-anchor="middle">返回回答</text>
+                    <text x="350" y="235" fill="#00ff88" font-size="11" text-anchor="middle">返回结果</text>
+
+                    <!-- 数据流指示点 -->
+                    <circle r="4" fill="#00d9ff" class="pulse">
+                        <animateMotion dur="2s" repeatCount="indefinite" path="M 280 190 L 380 190"/>
+                    </circle>
+                    <circle r="4" fill="#00ff88" class="pulse">
+                        <animateMotion dur="2s" repeatCount="indefinite" path="M 580 190 L 680 190"/>
+                    </circle>
+                </svg>
+            </div>
+        </div>
+
+        <!-- 数据流时序图 -->
+        <div class="glass rounded-2xl p-8 mb-8">
+            <h2 class="text-2xl font-semibold mb-6 text-cyan-400 flex items-center gap-2">
+                <i data-lucide="activity" class="w-6 h-6"></i>
+                数据流时序
+            </h2>
+            
+            <div class="space-y-4">
+                <!-- 步骤1 -->
+                <div class="flex items-center gap-4 p-4 rounded-lg bg-white/5">
+                    <div class="w-8 h-8 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold">1</div>
+                    <div class="flex-1">
+                        <div class="font-semibold">用户选择故事</div>
+                        <div class="text-sm text-gray-400">前端从本地数据加载故事汤面</div>
+                    </div>
+                    <i data-lucide="arrow-right" class="w-5 h-5 text-gray-600"></i>
+                </div>
+
+                <!-- 步骤2 -->
+                <div class="flex items-center gap-4 p-4 rounded-lg bg-white/5">
+                    <div class="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 font-bold">2</div>
+                    <div class="flex-1">
+                        <div class="font-semibold">用户输入问题</div>
+                        <div class="text-sm text-gray-400">问题立即显示在聊天界面</div>
+                    </div>
+                    <i data-lucide="arrow-right" class="w-5 h-5 text-gray-600"></i>
+                </div>
+
+                <!-- 步骤3 -->
+                <div class="flex items-center gap-4 p-4 rounded-lg bg-white/5">
+                    <div class="w-8 h-8 rounded-full bg-yellow-500/20 flex items-center justify-center text-yellow-400 font-bold">3</div>
+                    <div class="flex-1">
+                        <div class="font-semibold">调用AI服务</div>
+                        <div class="text-sm text-gray-400">发送问题+汤底到DeepSeek API</div>
+                    </div>
+                    <i data-lucide="arrow-right" class="w-5 h-5 text-gray-600"></i>
+                </div>
+
+                <!-- 步骤4 -->
+                <div class="flex items-center gap-4 p-4 rounded-lg bg-white/5">
+                    <div class="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 font-bold">4</div>
+                    <div class="flex-1">
+                        <div class="font-semibold">显示AI回答</div>
+                        <div class="text-sm text-gray-400">返回"是"、"否"或"无关"</div>
+                    </div>
+                    <i data-lucide="check-circle" class="w-5 h-5 text-green-500"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 技术栈 -->
+        <div class="glass rounded-2xl p-8">
+            <h2 class="text-2xl font-semibold mb-6 text-cyan-400 flex items-center gap-2">
+                <i data-lucide="code-2" class="w-6 h-6"></i>
+                技术栈
+            </h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="p-4 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-center">
+                    <div class="text-cyan-400 font-bold mb-1">React 18</div>
+                    <div class="text-xs text-gray-400">前端框架</div>
+                </div>
+                <div class="p-4 rounded-lg bg-blue-500/10 border border-blue-500/30 text-center">
+                    <div class="text-blue-400 font-bold mb-1">TypeScript</div>
+                    <div class="text-xs text-gray-400">开发语言</div>
+                </div>
+                <div class="p-4 rounded-lg bg-purple-500/10 border border-purple-500/30 text-center">
+                    <div class="text-purple-400 font-bold mb-1">Tailwind CSS</div>
+                    <div class="text-xs text-gray-400">样式框架</div>
+                </div>
+                <div class="p-4 rounded-lg bg-green-500/10 border border-green-500/30 text-center">
+                    <div class="text-green-400 font-bold mb-1">DeepSeek</div>
+                    <div class="text-xs text-gray-400">AI服务</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="text-center mt-8 text-gray-500 text-sm">
+            AI海龟汤游戏架构图 © 2024
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
